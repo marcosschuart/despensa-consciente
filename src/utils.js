@@ -10,7 +10,12 @@ export function diasParaVencer(validade, hoje = new Date()) {
   return Math.round((dataValidade - base) / MS_DIA)
 }
 
-// Classifica o item: vencido, urgente (até 3 dias), atenção (até 7) ou ok
+// Classifica o item: vencido, urgente (até 3 dias), atenção (até 7) ou ok 
+/*VENCIDO: ja passou da validade 
+USE JÁ: Faltam 3 dias ou menos para o vencimento 
+ATENÇÃO: 4 a 7 dias para o vencimento
+TRANQUILO: 8 dias ou mais para o vencimento*/
+
 export function statusDoItem(dias) {
   if (dias < 0) return 'vencido'
   if (dias <= 3) return 'urgente'
